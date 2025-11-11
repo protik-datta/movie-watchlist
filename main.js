@@ -444,7 +444,6 @@ export let movies = JSON.parse(localStorage.getItem("movies")) || [
 const searchInput = document.getElementById("searchInput");
 const genreFilter = document.getElementById("genreFilter");
 const filterBtn = document.getElementById("filterBtn");
-const movieList = document.getElementById("movieList");
 
 export function updateMoviesFromStorage() {
   movies = JSON.parse(localStorage.getItem("movies")) || [];
