@@ -1,0 +1,147 @@
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0e0e0e;
+  color: #fff;
+}
+
+header {
+  padding: 20px;
+  background-color: #141414;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  color: #e50914;
+  margin: 0;
+  font-size: 26px;
+}
+
+header nav a {
+  color: #fff;
+  text-decoration: none;
+  background-color: #e50914;
+  padding: 8px 14px;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+header nav a:hover {
+  background-color: #b0060f;
+}
+
+/* Add Movie Form */
+.add-movie {
+  margin: 30px auto;
+  background-color: #1a1a1a;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 700px;
+  box-shadow: 0 0 10px #000;
+}
+
+.add-movie h2 {
+  color: #e50914;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.add-movie form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.add-movie input,
+.add-movie button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.add-movie input {
+  background-color: #222;
+  color: #fff;
+}
+
+.add-movie button {
+  background-color: #e50914;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-movie button:hover {
+  background-color: #b0060f;
+}
+
+/* Movie Table */
+.movie-list {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: #1a1a1a;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #000;
+}
+
+.movie-list h2 {
+  color: #e50914;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+
+th {
+  background-color: #222;
+}
+
+.thumb {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.delete-btn {
+  background-color: #e50914;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.3s;
+}
+
+.delete-btn:hover {
+  background-color: #b0060f;
+}
+
+footer {
+  padding: 20px;
+  background-color: #141414;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
