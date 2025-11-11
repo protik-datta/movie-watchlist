@@ -446,11 +446,12 @@ const genreFilter = document.getElementById("genreFilter");
 const filterBtn = document.getElementById("filterBtn");
 const movieList = document.getElementById("movieList");
 
-export const saveToLocalStorage = () => {
-  localStorage.setItem("movies", JSON.stringify(movies));
-};
+export function updateMoviesFromStorage() {
+  movies = JSON.parse(localStorage.getItem("movies")) || [];
+}
 
 export const displayMovies = (movieArray) => {
+  const movieList = document.getElementById("movieList");
   movieList.innerHTML = "";
 
   movieArray.forEach((movie) => {
@@ -479,13 +480,18 @@ export const displayMovies = (movieArray) => {
 
     watchBtn.addEventListener("click", () => {
       movie.watched = !movie.watched;
-      watchBtn.textContent = movie.watched ? "Watched" : "Unwatched";
-      saveToLocalStorage();
+      localStorage.setItem("movies", JSON.stringify(movies));
+      displayMovies(movies);
     });
 
-    info.append(title, yearGenre, watchBtn);
-    card.append(poster, info);
-    movieList.append(card);
+    info.appendChild(title);
+    info.appendChild(yearGenre);
+    info.appendChild(watchBtn);
+
+    card.appendChild(poster);
+    card.appendChild(info);
+
+    movieList.appendChild(card);
   });
 };
 
@@ -527,4 +533,16 @@ filterBtn.addEventListener("click", () => {
 
 document.getElementById("adminIcon").addEventListener("click", () => {
   window.location.href = "admin.html";
+});
+
+window.addEventListener("DOMContentLoaded",()=>{
+  updateMoviesFromStorage();
+  displayMovies(movies);
+})
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "movies") {
+    updateMoviesFromStorage();
+    displayMovies(movies);
+  }
 });
